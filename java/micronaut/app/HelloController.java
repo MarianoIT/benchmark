@@ -1,0 +1,1 @@
+// This file has been relocated to src/main/java/com/benchmark/micronaut/HelloController.java

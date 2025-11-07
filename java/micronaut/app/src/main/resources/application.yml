@@ -1,0 +1,15 @@
+micronaut:
+  server:
+    port: 5512
+    host: 0.0.0.0
+  application:
+    name: micronaut-benchmark
+  http:
+    client:
+      read-timeout: 30s
+
+logger:
+  level:
+    io.micronaut: OFF
+    io.netty: OFF
+    root: OFF

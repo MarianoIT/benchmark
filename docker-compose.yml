@@ -1,0 +1,237 @@
+services:
+  # Python Ecosystem (5500, 5504-5505)
+  python-flask:
+    image: benchmark-python-flask
+    build:
+      context: python/flask
+      dockerfile: Dockerfile
+    ports:
+      - "5500:5500"
+    
+    container_name: benchmark-python-flask
+
+  python-fastapi:
+    image: benchmark-python-fastapi
+    build:
+      context: python/fastapi
+      dockerfile: Dockerfile
+    ports:
+      - "5504:5504"
+    
+    container_name: benchmark-python-fastapi
+
+  python-django:
+    image: benchmark-python-django
+    build:
+      context: python/django
+      dockerfile: Dockerfile
+    ports:
+      - "5505:5505"
+    
+    container_name: benchmark-python-django
+
+  # Ruby Ecosystem (5506)
+  ruby-sinatra:
+    image: benchmark-ruby-sinatra
+    build:
+      context: ruby
+      dockerfile: Dockerfile
+    ports:
+      - "5506:5506"
+    
+    container_name: benchmark-ruby-sinatra
+
+  # Rust Ecosystem (5507)
+  rust-axum:
+    image: benchmark-rust-axum
+    build:
+      context: rust
+      dockerfile: Dockerfile
+    ports:
+      - "5507:5507"
+    
+    container_name: benchmark-rust-axum
+
+  # Low-level Systems (5508-5509, 5525)
+  c-native:
+    image: benchmark-c-native
+    build:
+      context: c
+      dockerfile: Dockerfile
+    ports:
+      - "5525:5508"
+    
+    container_name: benchmark-c-native
+
+  assembly-native:
+    image: benchmark-assembly-native
+    build:
+      context: assembly
+      dockerfile: Dockerfile
+    ports:
+      - "5509:5509"
+    
+    container_name: benchmark-assembly-native
+
+  # Java Ecosystem (5510-5513)
+  java-native:
+    image: benchmark-java-native
+    build:
+      context: java/pure
+      dockerfile: Dockerfile
+    ports:
+      - "5510:5510"
+    
+    container_name: benchmark-java-native
+
+  java-springboot:
+    image: benchmark-java-springboot
+    build:
+      context: java/springboot
+      dockerfile: Dockerfile
+    ports:
+      - "5511:5511"
+    
+    container_name: benchmark-java-springboot
+
+  java-micronaut:
+    image: benchmark-java-micronaut
+    build:
+      context: java/micronaut
+      dockerfile: Dockerfile
+    ports:
+      - "5512:5512"
+    
+    container_name: benchmark-java-micronaut
+
+  java-quarkus:
+    image: benchmark-java-quarkus
+    build:
+      context: java/quarkus
+      dockerfile: Dockerfile
+    ports:
+      - "5513:5513"
+    
+    container_name: benchmark-java-quarkus
+
+  # Node.js Ecosystem (5502, 5514-5515)
+  nodejs-native:
+    image: benchmark-nodejs-native
+    build:
+      context: node/pure
+      dockerfile: Dockerfile
+    ports:
+      - "5514:5514"
+    
+    container_name: benchmark-nodejs-native
+
+  nodejs-express:
+    image: benchmark-nodejs-express
+    build:
+      context: node/express
+      dockerfile: Dockerfile
+    ports:
+      - "5502:5502"
+    
+    container_name: benchmark-nodejs-express
+
+  nodejs-nestjs:
+    image: benchmark-nodejs-nestjs
+    build:
+      context: node/nestjs
+      dockerfile: Dockerfile
+    ports:
+      - "5515:5515"
+    
+    container_name: benchmark-nodejs-nestjs
+
+  # PHP Ecosystem (5516-5519)
+  php-native:
+    image: benchmark-php-native
+    build:
+      context: php/pure
+      dockerfile: Dockerfile
+    ports:
+      - "5516:5516"
+    
+    container_name: benchmark-php-native
+
+  php-laravel:
+    image: benchmark-php-laravel
+    build:
+      context: php/laravel
+      dockerfile: Dockerfile
+    ports:
+      - "5517:5517"
+    
+    container_name: benchmark-php-laravel
+
+  php-symfony:
+    image: benchmark-php-symfony
+    build:
+      context: php/symfony
+      dockerfile: Dockerfile
+    ports:
+      - "5518:5518"
+    
+    container_name: benchmark-php-symfony
+
+  php-slim:
+    image: benchmark-php-slim
+    build:
+      context: php/slim
+      dockerfile: Dockerfile
+    ports:
+      - "5519:5519"
+    
+    container_name: benchmark-php-slim
+
+  # .NET Ecosystem (5520-5524)
+  dotnet-core9:
+    image: benchmark-dotnet-core9
+    build:
+      context: dotnet/dotnet9
+      dockerfile: Dockerfile
+    ports:
+      - "5520:5520"
+    
+    container_name: benchmark-dotnet-core9
+
+  dotnet-core9-aot:
+    image: benchmark-dotnet-core9-aot
+    build:
+      context: dotnet/dotnet9-aot
+      dockerfile: Dockerfile
+    ports:
+      - "5521:5521"
+    
+    container_name: benchmark-dotnet-core9-aot
+
+  dotnet-core6:
+    image: benchmark-dotnet-core6
+    build:
+      context: dotnet/dotnet6
+      dockerfile: Dockerfile
+    ports:
+      - "5523:80"
+    
+    container_name: benchmark-dotnet-core6
+
+  # Go Ecosystem (5503)
+  go-native:
+    image: benchmark-go-native
+    build:
+      context: go
+      dockerfile: Dockerfile
+    ports:
+      - "5503:5503"
+    
+    container_name: benchmark-go-native
+
+networks:
+  default:
+    driver: bridge
+
+volumes:
+  benchmark_data:
+    driver: local
